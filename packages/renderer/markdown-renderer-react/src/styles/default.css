@@ -85,22 +85,3 @@
   overflow-wrap: normal !important;
   word-break: normal !important;
 }
-
-.markdown-body table,
-.markdown-body .md-table {
-  max-width: 100%;
-  width: 100%;
-  table-layout: fixed;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-.markdown-body th,
-.markdown-body td,
-.markdown-body .md-table-header,
-.markdown-body .md-table-cell {
-  min-width: 0;
-  overflow-wrap: break-word;
-  word-break: normal;
-  white-space: normal;
-}

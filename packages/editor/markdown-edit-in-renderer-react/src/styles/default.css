@@ -213,12 +213,6 @@
   border: 0;
 }
 
-.markdown-edit-in-renderer-surface table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
 .markdown-edit-in-renderer-surface th,
 .markdown-edit-in-renderer-surface td {
   padding: 0.55rem 0.7rem;
