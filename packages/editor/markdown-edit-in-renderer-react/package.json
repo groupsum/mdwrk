@@ -3,6 +3,11 @@
   "version": "1.1.5",
   "type": "module",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/groupsum/mdwrk.git",
+    "directory": "packages/editor/markdown-edit-in-renderer-react"
+  },
   "publishConfig": {
     "access": "public"
   },

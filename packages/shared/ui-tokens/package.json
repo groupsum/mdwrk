@@ -2,6 +2,11 @@
   "version": "1.3.2",
   "type": "module",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/groupsum/mdwrk.git",
+    "directory": "packages/shared/ui-tokens"
+  },
   "publishConfig": {
     "access": "public"
   },

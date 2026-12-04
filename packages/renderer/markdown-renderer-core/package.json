@@ -3,6 +3,11 @@
   "version": "1.2.2",
   "type": "module",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/groupsum/mdwrk.git",
+    "directory": "packages/renderer/markdown-renderer-core"
+  },
   "publishConfig": {
     "access": "public"
   },
