@@ -144,6 +144,9 @@ describe("@mdwrk/markdown-edit-in-renderer-react", () => {
     });
 
     expect(document.activeElement).toBe(editor);
-    expect(ref.current?.getSelection()).toEqual({ start: 0, end: 4, direction: "none" });
+    await waitFor(() => {
+      expect(ref.current?.getSelection()).toEqual({ start: 0, end: 4, direction: "none" });
+      expect(editor.selectionEnd).toBe(4);
+    });
   });
 });
