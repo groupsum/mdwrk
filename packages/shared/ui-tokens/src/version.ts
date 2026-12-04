@@ -1,1 +1,1 @@
-export const UI_TOKENS_VERSION = "1.2.5";
+export const UI_TOKENS_VERSION = "1.3.2";
