@@ -46,12 +46,14 @@ jobs:
       - name: Publish package
         uses: cobycloud/actions/actions/npm-publish@main
         with:
-          node-version: "20"
+          publish-mode: trusted
+          node-version: "22"
           package-directory: ${{ inputs.package_directory }}
           install-directory: "."
           cache-dependency-path: "pnpm-lock.yaml"
-          npm-token: ${{ secrets.NPM_API_TOKEN }}
-          install-command: ${{ inputs.install_command }}
+          install-command: |
+            npm install --global npm@11.6.2
+            ${{ inputs.install_command }}
           build-command: ${{ inputs.build_command }}
           test-command: ${{ inputs.test_command }}
           scope: "@mdwrk"
