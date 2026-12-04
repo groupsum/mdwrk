@@ -322,11 +322,9 @@
 .markdown-body .md-table {
   max-width: 100%;
   width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
   border-collapse: collapse;
   margin-bottom: 1em;
-  overflow-wrap: break-word;
-  word-break: normal;
 }
 
 .markdown-body th,
@@ -334,11 +332,49 @@
 .markdown-body .md-table-header,
 .markdown-body .md-table-cell {
   border: 1px solid var(--border-color);
-  padding: 6px 12px;
+  padding: 6px clamp(4px, 1.5%, 12px);
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: normal;
+  line-break: auto;
   white-space: normal;
+}
+
+.markdown-body td,
+.markdown-body .md-table-cell {
+  /* Bound how much long content contributes to the preferred column width. */
+  max-width: 20ch;
+}
+
+.markdown-body thead th,
+.markdown-body .md-table-head .md-table-header {
+  /* Keep header text out of intrinsic column sizing while leaving room for short labels. */
+  min-width: 5ch;
+  max-width: 0;
+}
+
+.markdown-body :is(th, td, .md-table-header, .md-table-cell) code:not(pre *) {
+  overflow-wrap: inherit;
+}
+
+@supports (width: calc(100cqi / sibling-count())) {
+  .markdown-body:has(table) {
+    container-type: inline-size;
+  }
+
+  .markdown-body :is(th, td, .md-table-header, .md-table-cell) {
+    /* Leave space for both sides of the cell and its border at the narrowest fit. */
+    --markdown-table-cell-width: max(0px, 100cqi / sibling-count() - 25px);
+  }
+
+  .markdown-body :is(td, .md-table-cell) {
+    max-width: min(20ch, var(--markdown-table-cell-width));
+    overflow-wrap: break-word;
+  }
+
+  .markdown-body :is(thead th, .md-table-head .md-table-header) {
+    min-width: min(5ch, var(--markdown-table-cell-width));
+  }
 }
 
 .markdown-body th,
